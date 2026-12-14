@@ -1,6 +1,6 @@
 <div align="center">
 
-# 🎯 AI Interview Preparation & ATS Resume Builder
+# 🎯 InterviewIQ – AI-Powered Interview Preparation & ATS Resume Builder
 
 Analyze your resume against any job description, uncover skill gaps, practice tailored interview questions, and download an ATS-optimized resume, all in one place.
 
@@ -10,7 +10,8 @@ Analyze your resume against any job description, uncover skill gaps, practice ta
 ![MongoDB](https://img.shields.io/badge/MongoDB-Atlas-47A248?logo=mongodb&logoColor=white)
 ![Gemini](https://img.shields.io/badge/Google-Gemini_API-4285F4?logo=google&logoColor=white)
 
-[Live Demo](#)
+[🚀 Live Demo](https://genai-fullstack-app.vercel.app/) |
+[💻 GitHub Repository](https://github.com/Bhumika955/Genai-fullstack-app)
 
 </div>
 
@@ -39,7 +40,7 @@ Analyze your resume against any job description, uncover skill gaps, practice ta
 
 ## 📌 Overview
 
-**AI Interview Preparation & ATS Resume Builder** is a full-stack Generative AI web application that helps job seekers prepare for interviews with confidence. Users upload their resume and paste a job description; the system uses Google Gemini to generate a structured interview preparation report covering match score, skill gaps, technical and behavioral questions, and a preparation plan. It can also produce an ATS-optimized version of the resume, downloadable as a PDF.
+**InterviewIQ** is a full-stack Generative AI web application that helps job seekers prepare for interviews with confidence. Users upload their resume and paste a job description; the system uses Google Gemini to generate a structured interview preparation report covering match score, skill gaps, technical and behavioral questions, and a preparation plan. It can also produce an ATS-optimized version of the resume, downloadable as a PDF.
 
 The project follows a layered, feature-based architecture on both frontend and backend, with secure cookie-based JWT authentication and token blacklisting.
 
@@ -52,6 +53,8 @@ The project follows a layered, feature-based architecture on both frontend and b
 | 🔐 **Secure Authentication** | Register/Login with JWT stored in HTTP-only cookies; logout invalidates tokens via a blacklist |
 | 📄 **Resume Upload & Parsing** | Upload PDF resumes (Multer) and extract text for analysis |
 | 🧠 **AI Interview Report** | Gemini-generated report with match score, strengths, and gaps against the job description |
+| 📊 **Resume–Job Matching** | Analyzes resume relevance against job requirements and provides a match score |
+| 📈 **Strength Analysis** | Highlights candidate strengths and areas that need improvement |
 | 🎯 **Skill Gap Detection** | Clear breakdown of missing vs. matched skills with severity |
 | ❓ **Tailored Questions** | Role-specific technical and behavioral questions with answer guidance |
 | 🗓 **Preparation Plan** | Day-wise roadmap to close identified gaps |
@@ -118,6 +121,17 @@ The project follows a layered, feature-based architecture on both frontend and b
 **Backend layers:** Routes → Middlewares → Controllers → Services → Models
 
 ---
+
+## 🌐 Deployment
+
+| Component | Platform |
+|---|---|
+| Frontend | Vercel |
+| Backend | Render |
+| Database | MongoDB Atlas |
+| AI Integration | Google Gemini API |
+
+The frontend communicates with the deployed backend through REST APIs, using secure HTTP-only cookies for authentication.
 
 ## 📁 Project Structure
 
@@ -377,12 +391,16 @@ Resume PDF + Job Description
 
 - [x] JWT authentication with token blacklisting
 - [x] AI interview report generation
+- [x] Resume upload and parsing
+- [x] Skill gap detection
+- [x] Tailored technical and behavioral questions
+- [x] Interview preparation plan
 - [x] Report history
 - [x] ATS resume PDF download
+- [x] Deployment (Vercel + Render)
 - [ ] Multiple resume templates
 - [ ] Rate limiting and request logging
 - [ ] Dockerization and CI/CD pipeline
-- [ ] Deployment (Vercel + Render)
 
 
 ## 🙏 Acknowledgements
