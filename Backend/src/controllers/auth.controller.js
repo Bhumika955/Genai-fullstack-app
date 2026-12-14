@@ -36,7 +36,12 @@ const user=await userModel.create({
         {expiresIn: "1d"}
     )
 
-    res.cookie("token",token)
+    res.cookie("token", token, {
+    httpOnly: true,
+    secure: process.env.NODE_ENV === "production",
+    sameSite: process.env.NODE_ENV === "production" ? "none" : "lax",
+    maxAge: 24 * 60 * 60 * 1000
+})
 
     res.status(200).json({
         message:"User created successfully",
@@ -68,7 +73,12 @@ const token=jwt.sign(
     process.env.JWT_SECRET,
     {expiresIn:"1d"}
 )
-res.cookie("token",token)
+res.cookie("token", token, {
+    httpOnly: true,
+    secure: process.env.NODE_ENV === "production",
+    sameSite: process.env.NODE_ENV === "production" ? "none" : "lax",
+    maxAge: 24 * 60 * 60 * 1000
+})
 res.status(200).json({
     message:"User LoggedIn successfully.",
     user:{
@@ -85,7 +95,11 @@ async function LogoutUserController(req,res){
     if(token){
         await tokenBlocklistModel.create({token})
     }
-    res.clearCookie("token")
+    res.clearCookie("token", {
+    httpOnly: true,
+    secure: process.env.NODE_ENV === "production",
+    sameSite: process.env.NODE_ENV === "production" ? "none" : "lax"
+})
     res.status(200).json({
         message:"User logged out successfully"
     })
