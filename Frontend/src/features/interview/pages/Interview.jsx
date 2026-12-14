@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from "react";
 import { useLocation, useNavigate, useParams } from "react-router";
-import "../style/Interview.scss";
+import "../style/interview.scss";
 import { useInterview } from "../hooks/useInterview";
 const Interview = () => {
   const location = useLocation();
